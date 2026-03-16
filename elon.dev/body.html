@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELON.DEV — build fast, think faster</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #0b0d10;
+      color: #e4e7ec;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: #1affb2;
+      color: #0b0d10;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(26,255,178,0.1); }
+      50% { box-shadow: 0 0 28px rgba(26,255,178,0.35); }
+    }
+
+    @keyframes codeWave {
+      0% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(12deg); }
+      100% { filter: hue-rotate(0deg); }
+    }
+
+    .fade-up {
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .glow {
+      animation: glowPulse 2.8s ease-in-out infinite;
+    }
+
+    .code-wave {
+      animation: codeWave 6s ease-in-out infinite;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    header {
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(26, 255, 178, 0.15);
+      background-color: rgba(11, 13, 16, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span {
+      color: #1affb2;
+      text-shadow: 0 0 10px rgba(26, 255, 178, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #b0b8c5;
+      text-decoration: none;
+      transition: color 0.2s, text-shadow 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1affb2;
+      text-shadow: 0 0 6px rgba(26, 255, 178, 0.4);
+    }
+
+    .btn {
+      display: inline-block;
+      background: transparent;
+      border: 1.5px solid #1affb2;
+      color: #1affb2;
+      padding: 0.75rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 8px rgba(26, 255, 178, 0.2);
+    }
+
+    .btn:hover {
+      background: #1affb2;
+      color: #0b0d10;
+      box-shadow: 0 0 20px rgba(26, 255, 178, 0.7);
+      border-color: #1affb2;
+    }
+
+    /* hero / bio section */
+    .hero {
+      padding: 5rem 0 4rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .highlight {
+      color: #1affb2;
+      text-decoration: underline;
+      text-decoration-thickness: 0.2rem;
+      text-underline-offset: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #b0b8c5;
+      margin: 1.8rem 0 2.5rem 0;
+      max-width: 550px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(26, 255, 178, 0.08);
+      border-left: 4px solid #1affb2;
+      padding: 0.75rem 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      border-radius: 0 30px 30px 0;
+      backdrop-filter: blur(4px);
+    }
+
+    /* new image style */
+    .hero-image {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(26, 255, 178, 0.2);
+      transition: transform 0.3s, border-color 0.2s;
+      background: #151a1f;
+    }
+
+    .hero-image:hover {
+      border-color: #1affb2;
+      transform: scale(1.01);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    /* services section */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-title span {
+      color: #1affb2;
+      border-bottom: 2px solid #1affb2;
+      padding-bottom: 0.25rem;
+    }
+
+    .services {
+      padding: 5rem 0;
+      background: #0f1217;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .card {
+      background: #1a1f26;
+      padding: 2.5rem 1.8rem;
+      border-radius: 32px;
+      border: 1px solid #2c353d;
+      transition: transform 0.3s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: #1affb2;
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px -10px rgba(26, 255, 178, 0.2);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .card h3 .card-icon {
+      color: #1affb2;
+      margin-right: 10px;
+    }
+
+    .card p {
+      color: #9aa7b9;
+    }
+
+    /* about / brief extended */
+    .about-brief {
+      padding: 5rem 0;
+      border-bottom: 1px solid #222a33;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-grid h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .about-grid h2 .accent {
+      color: #1affb2;
+    }
+
+    .about-grid p {
+      font-size: 1.2rem;
+      color: #b4c0d0;
+    }
+
+    .stat-item {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1affb2;
+      line-height: 1;
+    }
+
+    /* CTA / contact */
+    .contact {
+      padding: 5rem 0;
+      text-align: center;
+      background: linear-gradient(145deg, #0b0d10 0%, #13181f 100%);
+    }
+
+    .contact h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.45s ease both;
+    }
+
+    .contact-tagline {
+      font-size: 1.3rem;
+      color: #b0b8c5;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.6s ease both;
+      animation-delay: 0.05s;
+    }
+
+    .contact-btn {
+      background: #1affb2;
+      color: #0b0d10;
+      border: none;
+      font-size: 1.3rem;
+      padding: 1rem 3.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      box-shadow: 0 0 30px rgba(26, 255, 178, 0.5);
+      transition: 0.2s;
+      animation: fadeInUp 0.75s ease both;
+      animation-delay: 0.1s;
+    }
+
+    .contact-btn:hover {
+      background: #ffffff;
+      color: #0b0d10;
+      box-shadow: 0 0 45px #1affb2;
+      transform: translateY(-2px);
+      animation: none;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      animation: fadeInUp 0.9s ease both;
+      animation-delay: 0.15s;
+    }
+
+    .contact-links .contact-btn {
+      border-radius: 45px;
+      font-size: 1rem;
+      padding: 0.6rem 1.2rem;
+      box-shadow: 0 0 12px rgba(255,255,255,0.1);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .contact-logo {
+      animation: code-wave 8s linear infinite;
+    }
+
+    /* footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid #1f2a33;
+      text-align: center;
+      color: #6d7a8c;
+    }
+
+    .dot {
+      color: #1affb2;
+      font-weight: 700;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-image {
+        order: -1;
+        margin-bottom: 2rem;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .header-flex {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.8rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 1.2rem; }
+      .btn, .contact-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo">ELON<span>.DEV</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + brief bio + IMAGE (replaces previous code block) -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">⚡️ .dev domain · built for developers</div>
+          <h1>
+            We craft <span class="highlight">digital edge</span><br>for the modern web
+          </h1>
+          <!-- BRIEF BIO OF THE COMPANY (still here) -->
+          <p>
+            <strong>ELON.DEV</strong> is a high‑velocity web development studio. 
+            We merge sharp design with robust engineering — from lightning SPAs 
+            to scalable APIs. Founded by engineers who think in components and dream in deploy.
+          </p>
+          <a href="#contact" class="btn">🔥 ignite your project</a>
+        </div>
+        <!-- NEW PICTURE ADDED ABOVE / BESIDE THE BIO (right column) -->
+        <div class="hero-image">
+          <img 
+            src="ELON.jpg" 
+            alt="Laptop and coffee – developer workspace" 
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title"><span>core</span> capabilities</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3><span class="card-icon">⎔</span> web apps</h3>
+            <p>React, Vue, Svelte, or solid — we choose the right tool for silky UX and maintainable code.</p>
+          </div>
+          <div class="card">
+            <h3><span class="card-icon">◈</span> e‑commerce</h3>
+            <p>Headless, custom carts, or Shopify plus. We turn browsers into buyers.</p>
+          </div>
+          <div class="card">
+            <h3><span class="card-icon">⚙️</span> backend & APIs</h3>
+            <p>Node.js, Python, Go. Scalable, secure, and documented like a novel.</p>
+          </div>
+          <div class="card">
+            <h3><span class="card-icon">◉</span> performance</h3>
+            <p>Lighthouse 100% is our baseline. We optimize until it loads before the blink.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / BRIEF EXTENDED (second bio touch) -->
+    <section id="about" class="about-brief">
+      <div class="container about-grid">
+        <div>
+          <h2>more than <span class="accent">code</span>.</h2>
+          <p>
+            ELON.DEV started as a two‑person collective with a mission: 
+            build web experiences that feel like native apps. Today we’re a 
+            remote‑first team of architects, designers, and developers 
+            scattered across the globe, but united by clean code and 
+            ruthless efficiency.
+          </p>
+          <div class="stat-item">
+            <div class="stat-number">47+</div>
+            <div>delivered products<br>from MVPs to enterprise</div>
+          </div>
+        </div>
+        <div style="background: #151e26; padding: 2rem; border-radius: 48px; border: 1px solid #2d3a45;">
+          <p style="font-size: 1.4rem; font-style: italic; color: #cddae9;">“WE don't just write code — WE solve the right problem.”</p>
+          <p style="margin-top: 1.5rem; color: #1affb2;">— ELON</p>
+          <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">TYPESCRIPT</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">RUST</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">TAILWIND</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">GRAPHQL</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">HTML</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">PYTHON</span>
+            <span style="background: #1affb210; padding: 0.4rem 1.2rem; border-radius: 40px;">JAVA </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / LET'S TALK -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>ready to <span style="color:#1affb2;">build</span>?</h2>
+        <p class="contact-tagline">brief bio? you just read it. now let’s write your story.</p>
+        <a href="mailto:elonkim404@gmail.com" class="btn contact-btn fade-up">mail</a>
+        <div class="contact-links">
+          <a href="https://wa.me/0741364008?text=Hi%20Elon.Dev%2C%20I%20want%20to%20start%20a%20project" class="btn contact-btn glow" style="background:#25D366; color:#fff; border:none;">WhatsApp Business</a>
+          <a href="https://wa.me/0102540670?text=Hi%20Elon.Dev%2C%20I%20want%20to%20start%20a%20project" class="btn contact-btn glow" style="background:#128C7E; color:#fff; border:none;">WhatsApp Messenger</a>
+          <a href="https://www.instagram.com/_e.l.o.n_404/direct/inbox/" class="btn contact-btn glow code-wave" style="background:#E1306C; color:#fff; border:none;">Instagram Direct</a>
+        </div>
+        <p style="margin-top: 1.5rem; color: #6b7b8f;">or reach out via <span style="color:#1affb2;">X</span> / GitHub / carrier pigeon</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>ELON.DEV <span class="dot">⏺</span> web development that doesn’t compromise</p>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">✶ .dev domain, .dev mindset ✶</p>
+    </div>
+  </footer>
+</body>
+</html>
